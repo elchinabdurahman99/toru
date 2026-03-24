@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-dosis: 'Dosis', sans-serif;
+
+  --color-brand-yellow: #FFE600;
+  --color-brand-black: #0A0A0A;
+  --color-brand-white: #FFFFFF;
+  --color-warm-white: #FAFAF8;
+  --color-warm-gray: #F2F1EE;
+  --color-mid-gray: #E8E6E1;
+  --color-text-muted: #6B6860;
+  --color-text-dark: #1A1A18;
+  --color-accent-red: #FF3B30;
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Dosis', sans-serif;
+    background-color: #FAFAF8;
+    color: #1A1A18;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Dosis', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@utility font-dosis {
+  font-family: 'Dosis', sans-serif !important;
+}
+
+@utility glass-light {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(0,0,0,0.06);
+  backdrop-filter: blur(16px);
+}
+
+@utility stripe-bg {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    rgba(0,0,0,0.03) 4px,
+    rgba(0,0,0,0.03) 8px
+  );
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #FAFAF8; }
+::-webkit-scrollbar-thumb { background: #FFE600; border-radius: 2px; }
+::selection { background: #FFE600; color: #0A0A0A; }
